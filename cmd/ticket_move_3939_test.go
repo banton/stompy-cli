@@ -35,13 +35,11 @@ func TestTicket3939_MoveAlreadyWithoutMessageIsStillTruthful(t *testing.T) {
 
 func TestTicket3939_ControlRealMoveKeepsMovedTo(t *testing.T) {
 	for _, extra := range []string{"", `,"unchanged":false,"message":"already parked"`} {
-		t.Run(extra, func(t *testing.T) {
-			out, requests, err := runCLI(t, replyJSON(200, `{"id":7,"status":"parked"`+extra+`}`),
-				"-p", "proj", "ticket", "move", "7", "--status", "parked")
-			if err != nil || len(requests) != 1 || !strings.Contains(out, "Ticket #7 moved to parked") || strings.Contains(out, "already") {
-				t.Fatalf("real move: %v %+v %q", err, requests, out)
-			}
-		})
+		out, requests, err := runCLI(t, replyJSON(200, `{"id":7,"status":"parked"`+extra+`}`),
+			"-p", "proj", "ticket", "move", "7", "--status", "parked")
+		if err != nil || len(requests) != 1 || !strings.Contains(out, "Ticket #7 moved to parked") || strings.Contains(out, "already") {
+			t.Fatalf("real move: %v %+v %q", err, requests, out)
+		}
 	}
 }
 

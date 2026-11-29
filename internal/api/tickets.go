@@ -28,6 +28,8 @@ type TicketUpdate struct {
 }
 
 type TicketResponse struct {
+	Unchanged    bool             `json:"unchanged,omitempty"`
+	Message      string           `json:"message,omitempty"`
 	ClaimedBy    *LeaseHolder     `json:"claimed_by,omitempty"`
 	ClaimedAt    *float64         `json:"claimed_at,omitempty"`
 	ClaimedUntil *float64         `json:"claimed_until,omitempty"`

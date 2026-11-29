@@ -230,7 +230,15 @@ var ticketMoveCmd = &cobra.Command{
 			return err
 		}
 
-		fmt.Printf("%s Ticket #%d moved to %s\n", output.Success("✓"), resp.ID, output.ColorStatus(resp.Status))
+		if resp.Unchanged {
+			message := resp.Message
+			if message == "" {
+				message = "already " + resp.Status
+			}
+			fmt.Printf("%s Ticket #%d %s\n", output.Success("✓"), resp.ID, message)
+		} else {
+			fmt.Printf("%s Ticket #%d moved to %s\n", output.Success("✓"), resp.ID, output.ColorStatus(resp.Status))
+		}
 		printTicketLinks(*resp)
 		return nil
 	},
