@@ -367,9 +367,16 @@ var ticketBoardCmd = &cobra.Command{
 
 var ticketSearchCmd = &cobra.Command{
 	Use:   "search <query>",
-	Short: "Search tickets",
+	Short: "Search tickets across readable projects, or select --project/--projects",
 	Args:  exactArgs(1),
 	RunE: func(cmd *cobra.Command, args []string) error {
+		scope, singular, err := searchScope(cmd)
+		if err != nil {
+			return err
+		}
+		if !singular {
+			return searchTicketGroups(args[0], scope)
+		}
 		project, err := getProject()
 		if err != nil {
 			return err
@@ -445,6 +452,9 @@ func init() {
 	ticketSearchCmd.Flags().String("type", "", "Filter by type")
 	ticketSearchCmd.Flags().String("status", "", "Filter by status")
 	ticketSearchCmd.Flags().Int("limit", 0, "Limit results")
+	ticketSearchCmd.Flags().StringSlice("projects", nil, "Search 1 to 20 named projects (comma-separated or repeated)")
+	ticketSearchCmd.Flags().Int("per-project-limit", 20, "Maximum matches per project (1 to 100; multi-project search)")
+	ticketSearchCmd.Flags().Int("project-offset", 0, "Page all readable projects in groups of at most 20")
 
 	ticketCmd.AddCommand(ticketCreateCmd)
 	ticketCmd.AddCommand(ticketGetCmd)

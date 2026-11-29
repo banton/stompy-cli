@@ -86,6 +86,7 @@ func TestTicket3913_InvalidScopeMakesNoRequest(t *testing.T) {
 		{"mixed", []string{"-p", "alpha", "--projects", "beta"}},
 		{"empty", []string{"--projects", ""}},
 		{"blank", []string{"--projects", "alpha, "}},
+		{"empty-member", []string{"--projects", "alpha,,beta"}},
 		{"cap", []string{"--projects", strings.Repeat("a,", 20) + "b"}},
 		{"zero-total", []string{"--limit", "0"}},
 		{"total-cap", []string{"--limit", "101"}},
