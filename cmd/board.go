@@ -54,7 +54,15 @@ func newBoardCmd() *cobra.Command {
 	read.Flags().String("since", "", "Only posts created after this RFC3339 timestamp")
 	read.Flags().String("kinds", "status,message", "Comma-separated status,message filter")
 	read.Flags().Int("limit", 20, "Maximum posts, 1-100")
+	projectReadFlags(read)
 	read.RunE = func(cmd *cobra.Command, args []string) error {
+		scope, aggregate, err := projectReadScope(cmd)
+		if err != nil {
+			return err
+		}
+		if aggregate {
+			return readBoardGroups(cmd, scope)
+		}
 		project, err := getProject()
 		if err != nil {
 			return err
