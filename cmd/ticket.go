@@ -270,61 +270,6 @@ var ticketCloseCmd = &cobra.Command{
 	},
 }
 
-var ticketListCmd = &cobra.Command{
-	Use:   "list",
-	Short: "List tickets",
-	RunE: func(cmd *cobra.Command, args []string) error {
-		project, err := getProject()
-		if err != nil {
-			return err
-		}
-
-		status, _ := cmd.Flags().GetString("status")
-		ticketType, _ := cmd.Flags().GetString("type")
-		priority, _ := cmd.Flags().GetString("priority")
-		assignee, _ := cmd.Flags().GetString("assignee")
-		limit, _ := cmd.Flags().GetInt("limit")
-		offset, _ := cmd.Flags().GetInt("offset")
-
-		resp, err := apiClient.ListTickets(project, status, ticketType, priority, assignee, limit, offset)
-		if err != nil {
-			return err
-		}
-
-		f := getFormatter()
-		colorize := isTableOutput()
-		headers := []string{"ID", "TYPE", "STATUS", "PRIORITY", "TITLE", "ASSIGNEE", "LEASE"}
-		var rows [][]string
-		for _, t := range resp.Tickets {
-			assignee := ""
-			if t.Assignee != nil {
-				assignee = *t.Assignee
-			}
-			tType, tStatus, tPriority := t.Type, t.Status, t.Priority
-			if colorize {
-				tType = output.ColorType(tType)
-				tStatus = output.ColorStatus(tStatus)
-				tPriority = output.ColorPriority(tPriority)
-			}
-			rows = append(rows, []string{
-				fmt.Sprintf("%d", t.ID),
-				tType,
-				tStatus,
-				tPriority,
-				truncate(t.Title, 50),
-				assignee,
-				leaseDisplay(t),
-			})
-		}
-
-		fmt.Print(f.FormatTable(headers, rows))
-		if isTableOutput() {
-			fmt.Printf("\nTotal: %d tickets\n", resp.Total)
-		}
-		return nil
-	},
-}
-
 var ticketBoardCmd = &cobra.Command{
 	Use:   "board",
 	Short: "Show ticket board",
@@ -444,6 +389,11 @@ func init() {
 	ticketListCmd.Flags().String("assignee", "", "Filter by assignee (case-insensitive)")
 	ticketListCmd.Flags().Int("limit", 0, "Limit results")
 	ticketListCmd.Flags().Int("offset", 0, "Offset for pagination")
+	projectReadFlags(ticketListCmd)
+	ticketListCmd.Flags().String("tags", "", "Aggregate list: comma-separated tags")
+	ticketListCmd.Flags().String("grep", "", "Aggregate list: title glob (up to 200 characters)")
+	ticketListCmd.Flags().Bool("include-archived", false, "Aggregate list: include archived tickets")
+	ticketListCmd.Flags().String("fields", "card", "Aggregate list: card or full projection")
 
 	ticketBoardCmd.Flags().String("view", "kanban", "Board view: kanban (tickets per column) or summary (counts only)")
 	ticketBoardCmd.Flags().String("type", "", "Filter by type")

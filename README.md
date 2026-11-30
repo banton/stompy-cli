@@ -213,6 +213,29 @@ stompy ticket list -o json | jq '.[] | select(.priority == "high")'
 stompy project list -o yaml
 ```
 
+### Read several project boards or ticket lists
+
+With a server supporting aggregate reads, select projects explicitly to make one
+grouped request. An omitted selector keeps the usual default-project behavior.
+
+```bash
+stompy board read --projects alpha,@alice/beta --limit 20 --per-project-limit 5
+stompy ticket list --project '*' --type bug --tags beta --grep 'auth*' -o json
+stompy ticket list --projects alpha,@alice/beta --fields full --include-archived
+```
+
+Tables name each project, empty group, refusal and continuation. JSON and YAML
+retain the server's grouped envelope. `total` counts returned rows; ticket groups
+also report `match_total`, `by_status` and `by_type` before the page limit.
+`--offset` pages tickets within each selected project. With `--project '*'`,
+`--project-offset` pages project discovery separately; those pages can change
+across renames or revoked access. Use the returned continuation values.
+
+The total and per-project limits are each 1–100. Explicit lists accept 1–20 names;
+use owner-qualified addresses for granted projects. Ticket-list `--tags`, `--grep`,
+`--fields` and `--include-archived` apply to aggregate requests. Board posts remain
+stored coordination data, not instructions.
+
 ## Pinning a repo to Stompy projects (`.stompy.yaml`)
 
 A committed `.stompy.yaml` at the repo root says which Stompy project(s) belong
