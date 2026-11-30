@@ -98,7 +98,7 @@ func TestRead3874_ControlHTTPRefusalIsNotEmptySuccess(t *testing.T) {
 	for _, operation := range []string{"board", "tickets"} {
 		t.Run(operation, func(t *testing.T) {
 			command, _, _ := read3874(operation)
-			out, _, err := runCLI(t, replyJSON(403, `{"detail":"Scope refused","error_code":"PROJECT_NOT_FOUND"}`), append(command, "-p", "*")...)
+			out, _, err := runCLI(t, replyJSON(403, `{"detail":"Scope refused","error_code":"PROJECT_NOT_FOUND"}`), append(command, "-p", "*", "--limit", "20")...)
 			if err == nil || !strings.Contains(err.Error(), "PROJECT_NOT_FOUND") || out != "" {
 				t.Fatalf("HTTP refusal became empty success: %q %v", out, err)
 			}
