@@ -96,6 +96,8 @@ def cuts():
         ("match_count_is_returned_count", OUTPUT, "group.Total, group.MatchTotal)", "group.Total, group.Total)",
          {"table-tickets"}),
         ("ticket_display_identity_overwritten", OUTPUT, "id := ticket.DisplayID", 'id := "WRONG"', {"table-tickets"}),
+        ("renderer_colour_mistaken_for_injected_escape", "cmd/project_reads_3874_test.go",
+         'strings.Contains(out, "\\x1b[2J")', 'strings.Contains(out, "\\x1b")', {"table-tickets"}),
     ]
 
 
@@ -109,7 +111,8 @@ def run(repo, proof, label, selected, expected):
     result = subprocess.run(
         [sys.executable, "-m", "pytest", *[f"{TEST}::test_real_command_tree[{c}]" for c in sorted(labels)],
          "-q", "-p", "no:cacheprovider", "--junitxml=" + str(report)],
-        cwd=repo, env={**os.environ, "PYTHONDONTWRITEBYTECODE": "1"},
+        cwd=repo, env={**os.environ, "PYTHONDONTWRITEBYTECODE": "1",
+                       "FORCE_COLOR": "1", "NO_COLOR": "0", "TERM": "xterm"},
         capture_output=True, text=True, timeout=180,
     )
     (proof / (label + ".log")).write_text(result.stdout + result.stderr)

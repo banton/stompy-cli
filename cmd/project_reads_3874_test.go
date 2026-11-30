@@ -121,6 +121,8 @@ func TestRead3874_TableShowsGroupsRefusalsAndPaging(t *testing.T) {
 			command, _, body := read3874(operation)
 			if operation == "board" {
 				body = strings.Replace(body, "world", `\u001b[2J`, 1)
+			} else {
+				body = strings.Replace(body, "Alpha", `Alpha\u001b[2J`, 1)
 			}
 			args := append([]string{"-p", "*"}, command...)
 			out, _, err := runCLI(t, replyJSON(200, body), args...)
@@ -131,14 +133,15 @@ func TestRead3874_TableShowsGroupsRefusalsAndPaging(t *testing.T) {
 			if operation == "board" {
 				want = append(want, "9007199254740993", "hello\\n", "\\\\x1b", "0 posts", "more", "--kinds")
 			} else {
-				want = append(want, "A-7", "B-7", "@bob/alpha", "Alpha", "Beta", "0 tickets", "4 matches", "--offset 4")
+				want = append(want, "A-7", "B-7", "@bob/alpha", "Alpha", "Beta", "\\\\x1b[2J", "0 tickets", "4 matches", "--offset 4")
 			}
 			for _, needle := range want {
 				if !strings.Contains(out, needle) {
 					t.Errorf("missing %q: %s", needle, out)
 				}
 			}
-			if strings.Contains(out, "\x1b") {
+			// Renderer colours are trusted; the injected screen-clear sequence is not.
+			if strings.Contains(out, "\x1b[2J") {
 				t.Fatalf("untrusted terminal escape printed: %q", out)
 			}
 		})
