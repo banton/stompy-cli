@@ -14,7 +14,7 @@ var contextLinksCmd = &cobra.Command{
 	Long: `Show a context's typed links. Accepts deeplink syntax:
 
   stompy context links project/topic`,
-	Args: cobra.ExactArgs(1),
+	Args: exactArgs(1),
 	RunE: func(cmd *cobra.Command, args []string) error {
 		project, topic, _, err := resolveTopicRef(args[0])
 		if err != nil {
