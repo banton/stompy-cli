@@ -8,15 +8,6 @@
   "lines": 12,
   "tokens": 74
  },
- "cmd/context.go::cmd/project.go::bf5e06e70ccd7306": {
-  "files": [
-   "cmd/context.go",
-   "cmd/project.go"
-  ],
-  "count": 1,
-  "lines": 13,
-  "tokens": 74
- },
  "cmd/ticket.go::cmd/ticket.go::2b13b3b96b4cd643": {
   "files": [
    "cmd/ticket.go",
