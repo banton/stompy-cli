@@ -2,9 +2,10 @@ package cmd
 
 import (
 	"fmt"
+	"strings"
+
 	"github.com/spf13/cobra"
 	"github.com/stompy-ai/stompy-cli/internal/output"
-	"strings"
 )
 
 var contextRecallCmd = &cobra.Command{
