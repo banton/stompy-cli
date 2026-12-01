@@ -1,0 +1,92 @@
+{
+ "cmd/context.go::cmd/context.go::0a784ca24c8a5a24": {
+  "files": [
+   "cmd/context.go",
+   "cmd/context.go"
+  ],
+  "count": 1,
+  "lines": 12,
+  "tokens": 74
+ },
+ "cmd/context.go::cmd/project.go::bf5e06e70ccd7306": {
+  "files": [
+   "cmd/context.go",
+   "cmd/project.go"
+  ],
+  "count": 1,
+  "lines": 13,
+  "tokens": 74
+ },
+ "cmd/ticket.go::cmd/ticket.go::2b13b3b96b4cd643": {
+  "files": [
+   "cmd/ticket.go",
+   "cmd/ticket.go"
+  ],
+  "count": 1,
+  "lines": 14,
+  "tokens": 82
+ },
+ "cmd/ticket.go::cmd/ticket.go::6d31f73caa4f4733": {
+  "files": [
+   "cmd/ticket.go",
+   "cmd/ticket.go"
+  ],
+  "count": 2,
+  "lines": 12,
+  "tokens": 75
+ },
+ "cmd/ticket.go::cmd/ticket_link.go::02d18def22bd8e2c": {
+  "files": [
+   "cmd/ticket.go",
+   "cmd/ticket_link.go"
+  ],
+  "count": 2,
+  "lines": 12,
+  "tokens": 75
+ },
+ "cmd/ticket.go::cmd/ticket_list.go::9dd619c12611bf31": {
+  "files": [
+   "cmd/ticket.go",
+   "cmd/ticket_list.go"
+  ],
+  "count": 1,
+  "lines": 12,
+  "tokens": 82
+ },
+ "internal/api/compat.go::internal/update/update.go::25cbcb4f440ccf0f": {
+  "files": [
+   "internal/api/compat.go",
+   "internal/update/update.go"
+  ],
+  "count": 1,
+  "lines": 8,
+  "tokens": 72
+ },
+ "internal/api/compat.go::internal/update/update.go::dc2ed11567bc75d8": {
+  "files": [
+   "internal/api/compat.go",
+   "internal/update/update.go"
+  ],
+  "count": 1,
+  "lines": 24,
+  "tokens": 126
+ },
+ "internal/api/project_reads.go::internal/api/ticket_search_scope.go::a753fc1eae50efe5": {
+  "files": [
+   "internal/api/project_reads.go",
+   "internal/api/ticket_search_scope.go"
+  ],
+  "count": 1,
+  "lines": 8,
+  "tokens": 78
+ },
+ "internal/output/json.go::internal/output/json.go::a862ad6ef35ff81c": {
+  "files": [
+   "internal/output/json.go",
+   "internal/output/json.go"
+  ],
+  "count": 1,
+  "lines": 12,
+  "tokens": 100
+ }
+}
